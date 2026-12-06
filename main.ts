@@ -1,3 +1,14 @@
+// The Last Light of Gullrock — a point-and-click adventure (best-point-and-click-game-20261206-2000).
+//
+// You are Mara, the lighthouse keeper of Gullrock, a fog-bound island whose light has gone out
+// on the night the supply boat is due. Explore the cottage, the cliff path and the cellar,
+// gather what the storm left behind, and relight the lamp before the boat reaches the rocks.
+//
+// This entrypoint is the hand-in step: it copies the finished game (game/) and its screenshots
+// (screenshots/) into the output directory and writes dossier.json there, the summary the judge
+// reads, using the vendored make.fun library. It changes nothing about the game itself; it only
+// gathers what is already built and hands it over, in the same shape on every run.
+
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -22,6 +33,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Gullrock's own stamp on the hand-in: the entry's slug and where its dossier lands, so a run's
+// log names the game it just handed in instead of staying silent about it.
+const gullrockSlug = 'best-point-and-click-game-20261206-2000';
+const gullrockDossierPath = join(out, 'dossier.json');
+console.log(`[${gullrockSlug}] handing in the game; dossier: ${gullrockDossierPath}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -40,7 +57,7 @@ const caps: DossierCaps = {
 };
 try {
   writeFileSync(
-    join(out, 'dossier.json'),
+    gullrockDossierPath,
     buildDossier(out, caps),
   );
 } catch (err) {
